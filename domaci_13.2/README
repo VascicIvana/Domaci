@@ -1,0 +1,112 @@
+
+
+## 1. Organizacija podataka
+
+U okviru zadatka istražena je struktura kataloga `workspace` i pregledane su postojeće tabele u šemama koje predstavljaju Medallion arhitekturu.
+
+U radnom prostoru korišćene su sledeće šeme:
+
+- `workspace.bronze`
+- `workspace.silver`
+- `workspace.gold`
+
+Napomena: U postojećem katalogu korišćene su šeme `bronze`, `silver` i `gold`, umesto `raw`, `refined` i `modeled`, navedenih u tekstu zadatka.
+
+## 2. Kreiranje backup šeme i volumena
+
+Kreirana je šema `workspace.backup`, a unutar nje volumen `izvestaji`, namenjen čuvanju izveštaja i pratećih datoteka.
+
+- Šema: `workspace.backup`
+- Volumen: `workspace.backup.izvestaji`
+
+## 3. Pregled postojećih tabela
+
+Pregledom kataloga pronađene su sledeće tabele:
+
+### Bronze šema
+
+- `dostave`
+
+Očekivani podaci: izvorni podaci o dostavama, pre dodatne obrade i transformacije.
+
+### Silver šema
+
+- `dostave`
+- `kurirske_sluzbe`
+- `zone_dostave`
+
+Očekivani podaci: obrađeni i organizovani podaci o dostavama, kurirskim službama i zonama dostave, pripremljeni za dalju analizu.
+
+### Gold šema
+
+- `dostave_po_danu`
+
+Očekivani podaci: agregirani podaci o dostavama grupisani po danima, namenjeni analizi i izveštavanju.
+
+## 4. Pregled tabela u Silver šemi
+
+Za svaku tabelu u šemi `workspace.silver` prikazan je broj redova, broj kolona, kao i nazivi i tipovi podataka.
+
+| Tabela | Broj redova | Broj kolona |
+|---|---:|---:|
+| dostave | 17.994 | 17 |
+| kurirske_sluzbe | 2 | 6 |
+| zone_dostave | 52 | 6 |
+
+### 4.1. Tabela dostave
+
+Sadrži 17 kolona:
+
+| Naziv kolone | Tip podatka |
+|---|---|
+| delivery_id | INT |
+| courier_id | INT |
+| pickup_datetime | TIMESTAMP |
+| dropoff_datetime | TIMESTAMP |
+| package_count | INT |
+| delivery_distance | DOUBLE |
+| pickup_location_id | INT |
+| dropoff_location_id | INT |
+| payment_type | INT |
+| delivery_fee | DOUBLE |
+| handling_fee | DOUBLE |
+| extra_fee | DOUBLE |
+| order_value | DOUBLE |
+| _rescued_data | STRING |
+| izvorni_fajl | STRING |
+| ucitano_u | TIMESTAMP |
+| trajanje_min | DOUBLE |
+
+### 4.2. Tabela kurirske_sluzbe
+
+Sadrži 6 kolona:
+
+| Naziv kolone | Tip podatka |
+|---|---|
+| courier_id | STRING |
+| naziv | STRING |
+| obecano_vreme_min | STRING |
+| _rescued_data | STRING |
+| izvorni_fajl | STRING |
+| ucitano_u | TIMESTAMP |
+
+### 4.3. Tabela zone_dostave
+
+Sadrži 6 kolona:
+
+| Naziv kolone | Tip podatka |
+|---|---|
+| location_id | STRING |
+| region | STRING |
+| zone | STRING |
+| _rescued_data | STRING |
+| izvorni_fajl | STRING |
+| ucitano_u | TIMESTAMP |
+
+## 5. Zaključak
+
+Pregledom kataloga utvrđena je organizacija podataka kroz Bronze, Silver i Gold sloj.
+
+Bronze sloj sadrži izvorne podatke, Silver sloj obrađene i organizovane podatke, dok Gold sloj sadrži agregirane podatke pripremljene za analizu i izveštavanje.
+
+Kreirana je posebna backup šema sa volumenom za čuvanje izveštaja. Za sve tri tabele u Silver šemi pregledani su broj redova, broj kolona, nazivi kolona i njihovi tipovi podataka.
