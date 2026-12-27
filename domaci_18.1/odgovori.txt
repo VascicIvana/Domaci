@@ -1,0 +1,9 @@
+1.3
+
+sa severity warn test nije prosao ali je dbt prijavio samo upozorenje i nastavio izvrsavanje
+
+bez severity warn test je prijavio gresku i build je oznacen kao neuspesan
+
+2.3
+
+promena nije uticala na vrednost zapisanu u dbt_project.yml jer se vrednost 1000 koristi samo prilikom tog pokretanja modela dok u konfiguracionom fajlu ostaje vrednost 500

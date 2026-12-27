@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: fact_dostave
+    columns:
+      - name: delivery_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["1", "2", "3"]
+
+      - name: kasni
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+  - name: dim_zona
+    columns:
+      - name: zona_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_kurirska_sluzba
+    columns:
+      - name: sluzba_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_mesecne_dostave_po_zoni
+    description: >
+      jedan red predstavlja jednu kombinaciju meseca i zone preuzimanja
+      model je materijalizovan kao incremental
+      pri ponovnom pokretanju postojece kombinacije meseca i zone se azuriraju
+      a nove se dodaju bez pravljenja duplikata
+    columns:
+      - name: mesec_key
+        description: mesec u formatu YYYY-MM
+      - name: zona_key
+        description: identifikator zone preuzimanja
+      - name: broj_dostava
+        description: ukupan broj dostava
+      - name: ukupna_udaljenost_km
+        description: ukupna predjena udaljenost u kilometrima
+      - name: prosecna_udaljenost_km
+        description: prosecna udaljenost u kilometrima zaokruzena na dve decimale
+
+  - name: agg_dostave_po_nacinu_placanja
+    description: jedan red predstavlja jedan nacin placanja
+    columns:
+      - name: payment_type
+        description: identifikator nacina placanja
+      - name: broj_dostava
+        description: ukupan broj dostava po nacinu placanja
+      - name: ukupna_vrednost
+        description: ukupna vrednost porudzbina
+      - name: prosecna_vrednost_dostave
+        description: prosecna vrednost porudzbine
+      - name: procenat_u_ukupnom_broju
+        description: udeo dostava po nacinu placanja u ukupnom broju izrazen u procentima
+
+  - name: agg_vrednost_po_sluzbi
+    description: jedan red predstavlja jednu kurirsku sluzbu
+    columns:
+      - name: naziv_kurirske_sluzbe
+        description: naziv kurirske sluzbe
+      - name: broj_dostava
+        description: ukupan broj dostava po kurirskoj sluzbi
+      - name: ukupan_iznos
+        description: ukupan iznos naplacen za dostave
+      - name: zona_1
+        description: broj dostava isporucenih u zoni 1
+      - name: zona_2
+        description: broj dostava isporucenih u zoni 2
+      - name: zona_3
+        description: broj dostava isporucenih u zoni 3
+
+  - name: agg_dostave_po_zoni
+    description: >
+      jedan red predstavlja jednu zonu isporuke
+      pomocu Jinja promenljive samo_skupi_paketi mozemo prikazati
+      sve dostave ili samo dostave cija je vrednost veca od 1000
+    columns:
+      - name: zona_key
+        description: identifikator zone isporuke
+      - name: broj_dostava
+        description: ukupan broj dostava po zoni
+      - name: prosecna_vrednost_dostave
+        description: prosecna vrednost porudzbine po zoni
+      - name: prosecno_trajanje_min
+        description: prosecno trajanje dostave u minutima
+
+  - name: fact_dnevni_pregled_po_nacinu_placanja
+    columns:
+      - name: datum_key
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["1", "2", "3"]
+              
+
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "concat(datum_key, '-', payment_type)"
